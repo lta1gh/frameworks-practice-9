@@ -1,0 +1,15 @@
+<article class="list-group-item request-card">
+    <div class="d-flex justify-content-between align-items-start gap-3">
+        <div>
+            <h2 class="h5 mb-1">{% if library_request.document_name %}{{ library_request.document_name }}{% else %}{{ library_request.document.name }}{% endif %}</h2>
+            <p class="small text-muted mb-0">
+                Создан {{ library_request.created_at|date:"d.m.Y H:i" }}
+                {% if user.is_staff %} · Пользователь: {{ library_request.user.username }}{% endif %}
+            </p>
+        </div>
+        {% include "requests_app/includes/request_status.html" %}
+    </div>
+    {% if library_request.message %}
+        <p class="mb-0 mt-3">{{ library_request.message }}</p>
+    {% endif %}
+</article>

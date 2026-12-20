@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Создание администратора — DocLib{% endblock %}
+
+{% block content %}
+<h1>Создание администратора</h1>
+<p>Новый пользователь получит доступ к панели управления, но не права суперпользователя.</p>
+<form method="post" class="mt-3" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary" type="submit">Создать администратора</button>
+</form>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Статистика — DocLib{% endblock %}
+
+{% block content %}
+<h1>Статистика библиотеки</h1>
+<p>Всего документов: {{ documents_count }}</p>
+
+<form class="row g-2 mb-4" method="get">
+    <div class="col-md-4">
+        <label for="threshold" class="form-label">Минимум документов в категории</label>
+        <input id="threshold" class="form-control" type="number" min="0"
+               name="threshold" value="{{ threshold }}">
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary" type="submit">Показать</button>
+    </div>
+</form>
+
+{% for item in statistics %}
+<article class="card mb-2">
+    <div class="card-body">
+        <h2 class="h5">{{ item.category_name }}</h2>
+        <p class="mb-0">Количество документов: {{ item.documents_count }}</p>
+    </div>
+</article>
+{% empty %}
+<p class="empty-state">Категории не соответствуют выбранному порогу.</p>
+{% endfor %}
+{% endblock %}

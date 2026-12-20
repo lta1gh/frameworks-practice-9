@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}{{ document.name }} — DocLib{% endblock %}
+
+{% block content %}
+<h1>{{ document.name }}</h1>
+<dl class="row mt-4">
+    {% if document.category_name %}<dt class="col-sm-3">Категория</dt><dd class="col-sm-9">{{ document.category_name }}</dd>{% elif document.category %}<dt class="col-sm-3">Категория</dt><dd class="col-sm-9">{{ document.category.name }}</dd>{% endif %}
+    <dt class="col-sm-3">Тип</dt><dd class="col-sm-9">{{ document.doc_type|default:"Не указан" }}</dd>
+    {% if document.volume %}<dt class="col-sm-3">Объем</dt><dd class="col-sm-9">{{ document.volume }}</dd>{% endif %}
+    {% if document.author %}<dt class="col-sm-3">Автор</dt><dd class="col-sm-9">{{ document.author }}</dd>{% endif %}
+    {% if document.location %}<dt class="col-sm-3">Место хранения</dt><dd class="col-sm-9">{{ document.location }}</dd>{% endif %}
+    <dt class="col-sm-3">Добавлен</dt><dd class="col-sm-9">{{ document.created_at|date:"d.m.Y" }}</dd>
+</dl>
+{% if user.is_authenticated %}
+    <a class="btn btn-primary" href="{% url 'requests:request_document' document.id|default:document.pk %}">Запросить документ</a>
+{% else %}
+    <a class="btn btn-primary" href="{% url 'users:login' %}?next={{ request.path }}">Войдите, чтобы запросить документ</a>
+{% endif %}
+<a class="btn btn-outline-secondary" href="{% url 'library:document_list' %}">К библиотеке</a>
+{% endblock %}

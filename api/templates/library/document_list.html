@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Библиотека — DocLib{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <p class="eyebrow">Личный каталог</p>
+    <h1>Библиотека документов</h1>
+    <p class="text-muted">Находите нужные материалы и отправляйте запросы на документы.</p>
+</section>
+<form class="row g-2 mb-4 search-panel" method="get">
+    <div class="col-md-6">
+        <label class="visually-hidden" for="document-query">Поиск документов</label>
+        <input id="document-query" class="form-control" name="q" value="{{ query }}" placeholder="Название, автор или тип">
+    </div>
+    <div class="col-md-4">
+        <label class="visually-hidden" for="document-category">Категория</label>
+        <select id="document-category" class="form-select" name="category">
+            <option value="">Все категории</option>
+            {% for category in categories %}
+                <option value="{% if category.id %}{{ category.id }}{% else %}{{ category.pk }}{% endif %}"
+                        {% if selected_category == category.id|stringformat:"s" or selected_category == category.pk|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-2 d-grid">
+        <button class="btn btn-primary" type="submit">Найти</button>
+    </div>
+    <div class="col-md-12">
+        <label for="document-sort" class="form-label">Сортировать</label>
+        <select id="document-sort" class="form-select" name="sort">
+            <option value="name" {% if sort == "name" %}selected{% endif %}>По названию</option>
+            <option value="author" {% if sort == "author" %}selected{% endif %}>По автору</option>
+            <option value="category" {% if sort == "category" %}selected{% endif %}>По категории</option>
+            <option value="doc_type" {% if sort == "doc_type" %}selected{% endif %}>По типу</option>
+        </select>
+    </div>
+    <div class="col-md-12">
+        <input type="checkbox" id="authorless" name="authorless" value="1" {% if authorless %}checked{% endif %}>
+        <label for="authorless">Исключить документы без автора</label>
+    </div>
+</form>
+<p class="result-count">Найдено документов: {{ page_obj.paginator.count }}</p>
+<div class="document-list">
+    {% for document in documents %}
+        {% include "library/includes/document_card.html" %}
+    {% empty %}
+        <p class="empty-state">Документы не найдены. Попробуйте изменить поисковый запрос.</p>
+    {% endfor %}
+</div>
+{% if page_obj.paginator.num_pages > 1 %}
+<nav aria-label="Навигация по документам">
+    <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item"><a class="page-link" href="{% querystring page=page_obj.previous_page_number %}">Назад</a></li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Назад</span></li>
+        {% endif %}
+        {% for page_number in page_obj.paginator.page_range %}
+        {% if page_number == page_obj.number %}
+        <li class="page-item active"><span class="page-link">{{ page_number }}</span></li>
+        {% else %}
+        <li class="page-item"><a class="page-link" href="{% querystring page=page_number %}">{{ page_number }}</a></li>
+        {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li class="page-item"><a class="page-link" href="{% querystring page=page_obj.next_page_number %}">Далее</a></li>
+        {% else %}
+        <li class="page-item disabled"><span class="page-link">Далее</span></li>
+        {% endif %}
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}

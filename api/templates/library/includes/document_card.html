@@ -1,0 +1,19 @@
+<article class="card document-card">
+    <a class="document-card-link" href="{% url 'library:document_detail' document.id|default:document.pk %}">
+        <div class="card-body">
+            <div class="d-flex justify-content-between gap-3 align-items-start">
+                <h2 class="h5 card-title">{{ document.name|default:"Без названия" }}</h2>
+                {% if document.category_name %}
+                    <span class="badge text-bg-secondary">{{ document.category_name }}</span>
+                {% elif document.category %}
+                    <span class="badge text-bg-secondary">{{ document.category.name }}</span>
+                {% endif %}
+            </div>
+            <p class="card-text text-muted mb-0">
+                {{ document.doc_type|default:"Тип не указан" }}
+                {% if document.author %} · {{ document.author }}{% endif %}
+            </p>
+            <span class="btn btn-outline-primary btn-sm mt-3">Подробнее</span>
+        </div>
+    </a>
+</article>

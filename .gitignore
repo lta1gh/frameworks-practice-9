@@ -1,0 +1,9 @@
+help.txt
+/api/.venv/
+/api/venv/
+/api/documents.json
+/api/db.sqlite3
+/api/staticfiles/
+__pycache__/
+*.py[cod]
+.pytest_cache/

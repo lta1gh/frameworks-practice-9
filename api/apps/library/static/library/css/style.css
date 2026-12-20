@@ -1,0 +1,101 @@
+:root {
+    --doclib-ink: #172b3a;
+    --doclib-muted: #607482;
+    --doclib-accent: #1b7a69;
+    --doclib-surface: #ffffff;
+    --doclib-background: #f3f7f6;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--doclib-ink);
+    background: var(--doclib-background);
+}
+
+.site-nav {
+    background: #123b3b;
+}
+
+.site-logo {
+    width: 2rem;
+    height: 2rem;
+}
+
+main.container {
+    flex: 1;
+    padding-bottom: 2rem;
+}
+
+.page-heading {
+    margin: 2.5rem 0 1.5rem;
+}
+
+.page-heading h1 {
+    font-weight: 700;
+}
+
+.eyebrow {
+    margin-bottom: 0.35rem;
+    color: var(--doclib-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.search-panel,
+.document-card,
+.request-card {
+    border: 1px solid #dce7e4;
+    border-radius: 0.75rem;
+    background: var(--doclib-surface);
+}
+
+.document-list {
+    display: grid;
+    gap: 0.9rem;
+}
+
+.document-card {
+    transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.document-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--doclib-accent);
+}
+
+.document-card-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.document-card .card-title {
+    margin-bottom: 0.5rem;
+}
+
+.result-count,
+.site-footer {
+    color: var(--doclib-muted);
+}
+
+.empty-state {
+    padding: 1.25rem;
+    border: 1px dashed #b6c9c4;
+    border-radius: 0.75rem;
+    color: var(--doclib-muted);
+    background: var(--doclib-surface);
+}
+
+.request-status {
+    white-space: nowrap;
+}
+
+.site-footer {
+    padding-top: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-top: 1px solid #dce7e4;
+    font-size: 0.9rem;
+}

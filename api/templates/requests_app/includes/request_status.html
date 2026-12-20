@@ -1,0 +1,7 @@
+{% if library_request.status == "approved" %}
+    <span class="badge rounded-pill text-bg-success request-status request-status-approved">Одобрена</span>
+{% elif library_request.status == "rejected" %}
+    <span class="badge rounded-pill text-bg-danger request-status request-status-rejected">Отклонена</span>
+{% else %}
+    <span class="badge rounded-pill text-bg-warning request-status request-status-pending">На рассмотрении</span>
+{% endif %}
